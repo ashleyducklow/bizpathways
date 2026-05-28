@@ -1,0 +1,274 @@
+/* Modern CSS Reset & Variables */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand', 'Segoe UI', Roboto, sans-serif;
+}
+
+:root {
+    --navy-deep: #1e293b;       /* Crisp, professional dark navy */
+    --navy-light: #334155;      /* Slate navy accent */
+    --pink-soft: #fbcfe8;       /* Lovely light pastel pink background accents */
+    --pink-accent: #f472b6;      /* Cute bubblegum pink for borders and highlights */
+    --pink-deep: #db2777;       /* Dark pink for readable text on light backgrounds */
+    --bg-creme: #f8fafc;        /* Clean off-white canvas */
+    --card-bg: #ffffff;
+}
+
+body {
+    background-color: var(--bg-creme);
+    color: var(--navy-deep);
+    line-height: 1.6;
+}
+
+/* Actual Website Navigation Bar */
+nav {
+    background-color: var(--navy-deep);
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(30, 41, 59, 0.15);
+    border-bottom: 3px solid var(--pink-accent);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+}
+
+.logo {
+    color: white;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--pink-accent);
+}
+
+/* Navigation Tabs Menu */
+.tab-menu {
+    display: flex;
+    gap: 8px;
+    height: 100%;
+    align-items: center;
+}
+
+.tab-label {
+    padding: 10px 18px;
+    color: #cbd5e1;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.tab-label:hover {
+    color: var(--pink-accent);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Hide the state tracking radio buttons */
+.tab-input {
+    display: none;
+}
+
+/* Interactive Tab Custom Selection Logic */
+#tab1:checked ~ nav .label1,
+#tab2:checked ~ nav .label2,
+#tab3:checked ~ nav .label3,
+#tab4:checked ~ nav .label4,
+#tab5:checked ~ nav .label5 {
+    background: var(--pink-accent);
+    color: white;
+    box-shadow: 0 4px 10px rgba(244, 114, 182, 0.4);
+}
+
+#tab1:checked ~ .container #content1,
+#tab2:checked ~ .container #content2,
+#tab3:checked ~ .container #content3,
+#tab4:checked ~ .container #content4,
+#tab5:checked ~ .container #content5 {
+    display: block;
+}
+
+/* Header Hero Banner */
+header {
+    background: linear-gradient(135deg, var(--navy-deep), var(--navy-light));
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Cute decorative line under header */
+header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--pink-soft), var(--pink-accent));
+}
+
+header h1 {
+    font-size: 2.6rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+header h1 span {
+    color: var(--pink-accent);
+}
+
+header p {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto;
+    color: #94a3b8;
+}
+
+/* Central Content Frame */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    min-height: 450px;
+}
+
+.tab-panel {
+    display: none;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* High Contrast Rounded Cards */
+.content-card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(30, 41, 59, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.content-card h2 {
+    color: var(--navy-deep);
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+    border-bottom: 3px solid var(--pink-soft);
+    padding-bottom: 6px;
+    display: inline-block;
+}
+
+.content-card > p {
+    color: var(--navy-light);
+    font-size: 1.05rem;
+    margin-top: 15px;
+    margin-bottom: 30px;
+}
+
+/* Career Cards Showcases */
+.job-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.job-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid var(--pink-accent);
+    padding: 22px;
+    border-radius: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.job-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 20px rgba(30, 41, 59, 0.08);
+    border-top-color: var(--navy-deep);
+}
+
+.job-box h3 {
+    font-size: 1.2rem;
+    color: var(--navy-deep);
+    margin-bottom: 8px;
+}
+
+.job-box p {
+    font-size: 0.95rem;
+    color: var(--navy-light);
+}
+
+/* Informational Matrix Cards */
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.overview-box {
+    background: #fff1f2; /* Soft pink tint for text boxes */
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #ffe4e6;
+}
+
+.overview-box h3 {
+    color: var(--pink-deep);
+    margin-bottom: 8px;
+}
+
+.overview-box p {
+    color: var(--navy-light);
+}
+
+/* Playful Pop Animation */
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Footer Layout */
+footer {
+    background: var(--navy-deep);
+    color: #94a3b8;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+    font-size: 0.9rem;
+    border-top: 4px solid var(--pink-accent);
+}
+
+/* Flexible Mobile Scaling */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 12px 0;
+        gap: 12px;
+    }
+    .tab-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+    .tab-label {
+        font-size: 0.85rem;
+        padding: 8px 14px;
+    }
+    .content-card { padding: 25px; }
+}
